@@ -38,8 +38,8 @@ export function stageShot(name, state) {
     // Tengah musim hujan: bedeng penuh tanaman di berbagai tahap tumbuh,
     // kendi di tangan, siap menyiram.
     stockUp(state);
-    playDay(state, ['kemangi', 'kemangi', 'cabai', 'cabai', 'kunyit', 'kunyit']);
-    playDay(state, ['jahe', 'jahe', 'cengkih', 'cengkih', 'pala', 'pala']);
+    playDay(state, ['kemangi', 'kemangi', 'cabai', 'cabai', 'kunyit', 'kunyit', 'jahe', 'jahe', 'cengkih', 'cengkih', 'pala', 'pala']);
+    playDay(state, ['kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala', 'kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala']);
     state.tool = 'water';
     return { tool: 'water', showShop: false, showHelp: false };
   }
@@ -47,11 +47,11 @@ export function stageShot(name, state) {
     // Hari panen: kemangi, cabai, dan kunyit matang; kalender menunjukkan
     // musim hujan; gudang mulai terisi; satu pesanan warga hampir selesai.
     stockUp(state);
-    playDay(state, ['kemangi', 'kemangi', 'cabai', 'cabai', 'kunyit', 'kunyit']);
-    playDay(state, ['kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala']);
+    playDay(state, ['kemangi', 'kemangi', 'cabai', 'cabai', 'kunyit', 'kunyit', 'jahe', 'jahe', 'cengkih', 'cengkih', 'pala', 'pala']);
+    playDay(state, ['kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala', 'kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala']);
     endDay(state);
     state.daySummary = null;
-    for (let i = 0; i < 6; i += 1) waterPlot(state, i);
+    for (let i = 0; i < 12; i += 1) waterPlot(state, i);
     state.tool = 'harvest';
     return { tool: 'harvest', showShop: false, showHelp: false };
   }
@@ -59,11 +59,11 @@ export function stageShot(name, state) {
     // Pesta panen: tanaman matang dipanen dan dijual, koin terkumpul,
     // toko benih Nenek Sari terbuka untuk belanja musim berikutnya.
     stockUp(state);
-    playDay(state, ['kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala']);
-    playDay(state, ['kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala']);
+    playDay(state, ['kemangi', 'kemangi', 'cabai', 'cabai', 'kunyit', 'kunyit', 'jahe', 'jahe', 'cengkih', 'cengkih', 'pala', 'pala']);
+    playDay(state, ['kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala', 'kemangi', 'cabai', 'kunyit', 'jahe', 'cengkih', 'pala']);
     endDay(state);
     state.daySummary = null;
-    for (let i = 0; i < 6; i += 1) harvestPlot(state, i);
+    for (let i = 0; i < 24; i += 1) harvestPlot(state, i);
     sellAll(state);
     buySeed(state, 'pala');
     state.tool = 'plant';
